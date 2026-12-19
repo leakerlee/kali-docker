@@ -1,0 +1,48 @@
+services:
+  kali:
+    # 镜像由 GitHub Actions 在云端构建，本机只拉取运行
+    image: ghcr.io/leakerlee/my-kali:latest
+    pull_policy: always
+    container_name: kali
+    stdin_open: true
+    tty: true
+    command: ["sleep", "infinity"]
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+    volumes:
+      - ./kali-data:/root/data
+    networks:
+      - secnet
+
+  nessus:
+    image: tenable/nessus:latest-ubuntu
+    container_name: nessus
+    restart: unless-stopped
+    ports:
+      # 只绑定宿主机回环，避免暴露到局域网
+      - "127.0.0.1:8834:8834"
+    volumes:
+      - ./nessus-data:/opt/nessus
+    networks:
+      - secnet
+
+  # 可选：需要真实二层扫描/抓包时再启用
+  kali-host:
+    profiles: ["hostnet"]
+    image: ghcr.io/leakerlee/my-kali:latest
+    pull_policy: always
+    container_name: kali-host
+    stdin_open: true
+    tty: true
+    command: ["sleep", "infinity"]
+    network_mode: host
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+    volumes:
+      - ./kali-data:/root/data
+
+networks:
+  secnet:
+    driver: bridge
