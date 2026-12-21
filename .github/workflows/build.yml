@@ -42,9 +42,9 @@ jobs:
         with:
           context: .
           push: true
-          tags: ghcr.io/${{ env.OWNER }}/my-kali:latest
+          tags: ghcr.io/${{ env.OWNER }}/kali-rolling-work:latest
           # 每次运行传入新值，只让最后的 full-upgrade 层重跑
           build-args: |
             CACHE_BUST=${{ github.run_id }}
-          cache-from: type=registry,ref=ghcr.io/${{ env.OWNER }}/my-kali:buildcache
-          cache-to: type=registry,ref=ghcr.io/${{ env.OWNER }}/my-kali:buildcache,mode=max
+          cache-from: type=registry,ref=ghcr.io/${{ env.OWNER }}/kali-rolling-work:buildcache
+          cache-to: type=registry,ref=ghcr.io/${{ env.OWNER }}/kali-rolling-work:buildcache,mode=max
