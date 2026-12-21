@@ -11,7 +11,7 @@ services:
       - NET_RAW
       - NET_ADMIN
     volumes:
-      - ./kali-data:/root/data
+      - kali-work:/root/work
     networks:
       - secnet
 
@@ -23,7 +23,7 @@ services:
       # 只绑定宿主机回环，避免暴露到局域网
       - "127.0.0.1:8834:8834"
     volumes:
-      - ./nessus-data:/opt/nessus
+      - nessus-work:/opt/nessus
     networks:
       - secnet
 
@@ -41,7 +41,7 @@ services:
       - NET_RAW
       - NET_ADMIN
     volumes:
-      - ./kali-data:/root/data
+      - kali-work:/root/work
 
 networks:
   secnet:
