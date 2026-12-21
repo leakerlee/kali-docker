@@ -38,7 +38,4 @@ RUN echo "cache bust: ${CACHE_BUST}" && \
 
 WORKDIR /root
 
-# 共享数据目录，运行时挂载宿主机目录到这里
-VOLUME ["/root/data"]
-
 CMD ["/bin/bash"]
