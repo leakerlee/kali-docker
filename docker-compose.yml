@@ -46,3 +46,7 @@ services:
 networks:
   secnet:
     driver: bridge
+
+volumes:
+  kali-work:
+  nessus-work:
