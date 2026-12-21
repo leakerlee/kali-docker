@@ -2,7 +2,7 @@ services:
   kali:
     # 镜像由 GitHub Actions 在云端构建，本机只拉取运行
     image: ghcr.io/leakerlee/my-kali:latest
-    pull_policy: always
+    pull_policy: missing
     container_name: kali
     stdin_open: true
     tty: true
@@ -31,7 +31,7 @@ services:
   kali-host:
     profiles: ["hostnet"]
     image: ghcr.io/leakerlee/my-kali:latest
-    pull_policy: always
+    pull_policy: missing
     container_name: kali-host
     stdin_open: true
     tty: true
