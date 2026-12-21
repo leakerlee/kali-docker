@@ -17,7 +17,8 @@ RUN apt-get update && \
         wget \
         git \
         ca-certificates \
-        vim-tiny && \
+        vim-tiny \
+        sliver && \
     rm -rf /var/lib/apt/lists/*
 
 # 确保 ping 具备原始套接字能力
